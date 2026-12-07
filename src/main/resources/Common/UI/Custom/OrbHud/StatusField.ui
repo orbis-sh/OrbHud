@@ -1,0 +1,44 @@
+@CaptionStyle = LabelStyle(
+  FontSize: 10,
+  TextColor: #95a4ba,
+  VerticalAlignment: Center
+);
+
+@AmountStyle = LabelStyle(
+  FontSize: 14,
+  RenderBold: true,
+  TextColor: #f2f5fa,
+  VerticalAlignment: Center
+);
+
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 30, Left: 6, Right: 6);
+
+  Group #IconWrap {
+    Anchor: (Width: 20, Height: 20, Top: 5, Right: 6);
+    Visible: false;
+
+    AssetImage #Icon {
+      Anchor: (Full: 0);
+      FallbackTexturePath: "UI/Custom/OrbHud/IconCash.png";
+    }
+  }
+
+  Group {
+    LayoutMode: Top;
+    Anchor: (MinWidth: 42, Height: 30);
+
+    Label #Label {
+      Text: "";
+      Anchor: (Height: 11);
+      Style: @CaptionStyle;
+    }
+
+    Label #Value {
+      Text: "";
+      Anchor: (Height: 19);
+      Style: @AmountStyle;
+    }
+  }
+}

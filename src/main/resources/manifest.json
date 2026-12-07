@@ -1,0 +1,16 @@
+{
+  "Group": "Orbis",
+  "Name": "OrbHud",
+  "Version": "${project.version}",
+  "Description": "Compact RP HUD with a live 3D player card, extensible status bar, and mail/notifications drawer.",
+  "Authors": [{"Name": "Orbis", "Url": "https://orbis.sh"}],
+  "ServerVersion": "*",
+  "Dependencies": {},
+  "OptionalDependencies": {
+    "Hytale:CosmeticsModule": "*",
+    "Orbis:OrbAvatars": "*"
+  },
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true,
+  "Main": "sh.orbis.orbhud.OrbHudPlugin"
+}

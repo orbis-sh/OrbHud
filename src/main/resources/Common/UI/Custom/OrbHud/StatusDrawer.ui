@@ -1,0 +1,377 @@
+$C = "../Common.ui";
+$Sounds = "../Sounds.ui";
+
+@CaptionStyle = LabelStyle(
+  FontSize: 10,
+  TextColor: #95a4ba,
+  VerticalAlignment: Center
+);
+
+@AmountStyle = LabelStyle(
+  FontSize: 14,
+  RenderBold: true,
+  TextColor: #f2f5fa,
+  VerticalAlignment: Center
+);
+
+@BadgeStyle = LabelStyle(
+  FontSize: 10,
+  RenderBold: true,
+  TextColor: #ffffff,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  ShrinkTextToFit: true
+);
+
+@TabLabelStyle = LabelStyle(
+  FontSize: 11,
+  RenderBold: true,
+  TextColor: #9fb3ca,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  ShrinkTextToFit: true
+);
+
+@TabHoverLabelStyle = LabelStyle(
+  ...@TabLabelStyle,
+  TextColor: #dce7f5
+);
+
+@ActiveTabLabelStyle = LabelStyle(
+  ...@TabLabelStyle,
+  TextColor: #f6d27a
+);
+
+@ActionLabelStyle = LabelStyle(
+  FontSize: 11,
+  RenderBold: true,
+  TextColor: #c2d4e8,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@ActionHoverLabelStyle = LabelStyle(
+  ...@ActionLabelStyle,
+  TextColor: #f6d27a
+);
+
+@CloseLabelStyle = LabelStyle(
+  FontSize: 12,
+  RenderBold: true,
+  TextColor: #9fb3ca,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@CloseHoverLabelStyle = LabelStyle(
+  ...@CloseLabelStyle,
+  TextColor: #f2f5fa
+);
+
+@TabDefaultBg = PatchStyle(TexturePath: "TabDefault.png", Border: 6);
+@TabHoverBg = PatchStyle(TexturePath: "TabHover.png", Border: 6);
+@TabActiveBg = PatchStyle(TexturePath: "TabActive.png", Border: 6);
+@PillBg = PatchStyle(TexturePath: "PillButton.png", Border: 6);
+@PillHoverBg = PatchStyle(TexturePath: "PillButtonHover.png", Border: 6);
+
+Group {
+  Anchor: (Full: 0);
+
+  Group #OrbStatusDrawer {
+    LayoutMode: Top;
+    Anchor: (Top: 8, Right: 8, Width: 256, Height: 64);
+    Padding: (Horizontal: 9, Vertical: 7);
+    Background: (TexturePath: "CardBackground.png", Border: 8);
+
+    Group #DrawerHeader {
+      LayoutMode: Left;
+      Anchor: (Height: 30);
+
+      Group #OrbCash {
+        LayoutMode: Left;
+        Anchor: (Height: 30, Left: 4, Right: 6);
+        Visible: false;
+
+        Group {
+          Anchor: (Width: 20, Height: 20, Top: 5, Right: 6);
+          Background: (TexturePath: "IconCash.png");
+        }
+
+        Group {
+          LayoutMode: Top;
+          Anchor: (MinWidth: 36, Height: 30);
+
+          Label {
+            Text: "Cash";
+            Anchor: (Height: 11);
+            Style: @CaptionStyle;
+          }
+
+          Label #Value {
+            Text: "0";
+            Anchor: (Height: 19);
+            Style: @AmountStyle;
+          }
+        }
+      }
+
+      Group #OrbBank {
+        LayoutMode: Left;
+        Anchor: (Height: 30, Left: 6, Right: 6);
+        Visible: false;
+
+        Group {
+          Anchor: (Width: 20, Height: 20, Top: 5, Right: 6);
+          Background: (TexturePath: "IconBank.png");
+        }
+
+        Group {
+          LayoutMode: Top;
+          Anchor: (MinWidth: 42, Height: 30);
+
+          Label {
+            Text: "Bank";
+            Anchor: (Height: 11);
+            Style: @CaptionStyle;
+          }
+
+          Label #Value {
+            Text: "0";
+            Anchor: (Height: 19);
+            Style: @AmountStyle;
+          }
+        }
+      }
+
+      Group #OrbCustomFields {
+        LayoutMode: Left;
+        Anchor: (Height: 30);
+        Visible: false;
+      }
+
+      Group {
+        FlexWeight: 1;
+      }
+
+      Group #OrbMail {
+        Anchor: (Width: 28, Height: 30, Left: 6, Right: 4);
+        Visible: false;
+
+        Group {
+          Anchor: (Left: 0, Top: 5, Width: 22, Height: 22);
+          Background: (TexturePath: "IconMail.png");
+        }
+
+        Group #Badge {
+          LayoutMode: CenterMiddle;
+          Anchor: (Top: 0, Right: 0, Width: 15, Height: 15);
+          Background: (TexturePath: "BadgeCircle.png");
+          Visible: false;
+
+          Label #Value {
+            Text: "0";
+            Style: @BadgeStyle;
+          }
+        }
+      }
+
+      Group #OrbNotices {
+        Anchor: (Width: 28, Height: 30, Left: 6, Right: 4);
+        Visible: false;
+
+        Group {
+          Anchor: (Left: 0, Top: 5, Width: 22, Height: 22);
+          Background: (TexturePath: "IconNotice.png");
+        }
+
+        Group #Badge {
+          LayoutMode: CenterMiddle;
+          Anchor: (Top: 0, Right: 0, Width: 15, Height: 15);
+          Background: (TexturePath: "BadgeCircle.png");
+          Visible: false;
+
+          Label #Value {
+            Text: "0";
+            Style: @BadgeStyle;
+          }
+        }
+      }
+
+      TextButton #CloseButton {
+        Text: "X";
+        Anchor: (Width: 26, Height: 26, Top: 2, Left: 4);
+        Style: (
+          Sounds: $Sounds.@ButtonsCancel,
+          Default: (Background: @PillBg, LabelStyle: @CloseLabelStyle),
+          Hovered: (Background: @PillHoverBg, LabelStyle: @CloseHoverLabelStyle),
+          Pressed: (Background: @PillBg, LabelStyle: @CloseHoverLabelStyle)
+        );
+      }
+    }
+
+    Group #DrawerBody {
+      LayoutMode: Top;
+      FlexWeight: 1;
+      Visible: false;
+
+      Group {
+        Anchor: (Height: 1, Top: 7, Bottom: 8);
+        Background: #3a4f6e(0.75);
+      }
+
+      Group #Toolbar {
+        LayoutMode: Left;
+        Anchor: (Height: 28, Bottom: 8);
+
+        Group {
+          Anchor: (Width: 64, Height: 28, Right: 5);
+
+          TextButton #TabAll {
+            Text: "ALL";
+            Anchor: (Full: 0);
+            Style: (
+              Sounds: $Sounds.@ButtonsLight,
+              Default: (Background: @TabDefaultBg, LabelStyle: @TabLabelStyle),
+              Hovered: (Background: @TabHoverBg, LabelStyle: @TabHoverLabelStyle),
+              Pressed: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle)
+            );
+          }
+
+          TextButton #TabAllActive {
+            Text: "ALL";
+            Anchor: (Full: 0);
+            Visible: false;
+            Style: (
+              Sounds: $Sounds.@ButtonsLight,
+              Default: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle),
+              Hovered: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle),
+              Pressed: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle)
+            );
+          }
+        }
+
+        Group {
+          Anchor: (Width: 74, Height: 28, Right: 5);
+
+          TextButton #TabMail {
+            Text: "MAIL";
+            Anchor: (Full: 0);
+            Style: (
+              Sounds: $Sounds.@ButtonsLight,
+              Default: (Background: @TabDefaultBg, LabelStyle: @TabLabelStyle),
+              Hovered: (Background: @TabHoverBg, LabelStyle: @TabHoverLabelStyle),
+              Pressed: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle)
+            );
+          }
+
+          TextButton #TabMailActive {
+            Text: "MAIL";
+            Anchor: (Full: 0);
+            Visible: false;
+            Style: (
+              Sounds: $Sounds.@ButtonsLight,
+              Default: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle),
+              Hovered: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle),
+              Pressed: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle)
+            );
+          }
+        }
+
+        Group {
+          Anchor: (Width: 96, Height: 28);
+
+          TextButton #TabNotices {
+            Text: "NOTICES";
+            Anchor: (Full: 0);
+            Style: (
+              Sounds: $Sounds.@ButtonsLight,
+              Default: (Background: @TabDefaultBg, LabelStyle: @TabLabelStyle),
+              Hovered: (Background: @TabHoverBg, LabelStyle: @TabHoverLabelStyle),
+              Pressed: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle)
+            );
+          }
+
+          TextButton #TabNoticesActive {
+            Text: "NOTICES";
+            Anchor: (Full: 0);
+            Visible: false;
+            Style: (
+              Sounds: $Sounds.@ButtonsLight,
+              Default: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle),
+              Hovered: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle),
+              Pressed: (Background: @TabActiveBg, LabelStyle: @ActiveTabLabelStyle)
+            );
+          }
+        }
+
+        Group {
+          FlexWeight: 1;
+        }
+
+        TextButton #MarkAllRead {
+          Text: "MARK READ";
+          Anchor: (Width: 86, Height: 28);
+          Visible: false;
+          Style: (
+            Sounds: $Sounds.@ButtonsLight,
+            Default: (Background: @PillBg, LabelStyle: @ActionLabelStyle),
+            Hovered: (Background: @PillHoverBg, LabelStyle: @ActionHoverLabelStyle),
+            Pressed: (Background: @PillBg, LabelStyle: @ActionHoverLabelStyle)
+          );
+        }
+      }
+
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Background: (TexturePath: "ListWell.png", Border: 8);
+        Padding: (Left: 7, Top: 7, Right: 5, Bottom: 5);
+
+        Label #EmptyState {
+          Text: "No mail or notifications.";
+          Visible: false;
+          Anchor: (Height: 60);
+          Style: (
+            FontSize: 12,
+            TextColor: #7d8ea3,
+            HorizontalAlignment: Center,
+            VerticalAlignment: Center
+          );
+        }
+
+        Group #InboxList {
+          FlexWeight: 1;
+          LayoutMode: TopScrolling;
+          ScrollbarStyle: $C.@DefaultScrollbarStyle;
+        }
+      }
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 18, Top: 6);
+        Padding: (Horizontal: 2);
+
+        Label #SummaryLabel {
+          FlexWeight: 1;
+          Text: "";
+          Style: (
+            FontSize: 10,
+            TextColor: #95a4ba,
+            VerticalAlignment: Center
+          );
+        }
+
+        Label {
+          Text: "ESC to close";
+          Anchor: (Width: 90);
+          Style: (
+            FontSize: 10,
+            TextColor: #6e7f96,
+            HorizontalAlignment: End,
+            VerticalAlignment: Center
+          );
+        }
+      }
+    }
+  }
+}

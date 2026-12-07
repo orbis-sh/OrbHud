@@ -1,0 +1,86 @@
+Group {
+  Anchor: (Full: 0);
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Top: 8, Left: 8, Height: 54);
+
+    Group #OrbPlayerCard {
+      LayoutMode: Left;
+      Anchor: (Height: 54);
+      Padding: (Horizontal: 7, Vertical: 6);
+      Background: (TexturePath: "CardBackground.png", Border: 8);
+
+      Group {
+        Anchor: (Width: 42, Height: 42);
+        Background: (TexturePath: "PortraitFrame.png", Border: 6);
+
+        AssetImage #Portrait {
+          Anchor: (Full: 2);
+          FallbackTexturePath: "UI/Custom/OrbHud/PortraitFallback.png";
+        }
+      }
+
+      Group {
+        LayoutMode: Top;
+        Anchor: (Left: 8, Right: 4, Width: 132, Height: 42);
+
+        Label #PlayerName {
+          Text: "";
+          Anchor: (Height: 16, Bottom: 4);
+          Style: (
+            FontSize: 13,
+            RenderBold: true,
+            TextColor: #f2f5fa,
+            VerticalAlignment: Center,
+            ShrinkTextToFit: true
+          );
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 10, Bottom: 3);
+
+          Group {
+            Anchor: (Width: 10, Height: 10, Right: 5);
+            Background: (TexturePath: "IconHeart.png");
+          }
+
+          Group {
+            FlexWeight: 1;
+            Anchor: (Height: 6, Top: 2);
+            Background: (TexturePath: "BarTrack.png", Border: 3);
+            Padding: (Full: 1);
+
+            ProgressBar #HealthBar {
+              BarTexturePath: "BarHealthFill.png";
+              Value: 1.0;
+            }
+          }
+        }
+
+        Group {
+          LayoutMode: Left;
+          Anchor: (Height: 10);
+
+          Group {
+            Anchor: (Width: 10, Height: 10, Right: 5);
+            Background: (TexturePath: "IconArmor.png");
+          }
+
+          Group {
+            FlexWeight: 1;
+            Anchor: (Height: 6, Top: 2);
+            Background: (TexturePath: "BarTrack.png", Border: 3);
+            Padding: (Full: 1);
+
+            ProgressBar #ArmorBar {
+              BarTexturePath: "BarArmorFill.png";
+              Value: 0.0;
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+$Sounds = "../Sounds.ui";
+
+@DismissLabelStyle = LabelStyle(
+  FontSize: 11,
+  RenderBold: true,
+  TextColor: #8093ab,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@DismissHoverStyle = LabelStyle(
+  ...@DismissLabelStyle,
+  TextColor: #f2f5fa
+);
+
+@UnreadBg = PatchStyle(TexturePath: "InboxRowUnread.png", Border: 8);
+@UnreadHoverBg = PatchStyle(TexturePath: "InboxRowUnreadHover.png", Border: 8);
+@ReadBg = PatchStyle(TexturePath: "InboxRowRead.png", Border: 8);
+@ReadHoverBg = PatchStyle(TexturePath: "InboxRowReadHover.png", Border: 8);
+@PillBg = PatchStyle(TexturePath: "PillButton.png", Border: 6);
+@PillHoverBg = PatchStyle(TexturePath: "PillButtonHover.png", Border: 6);
+
+Group {
+  Anchor: (Height: 78, Bottom: 6, Right: 2);
+
+  Button #ReadButtonUnread {
+    Anchor: (Full: 0);
+    Visible: false;
+    Style: (
+      Sounds: $Sounds.@ButtonsLight,
+      Default: (Background: @UnreadBg),
+      Hovered: (Background: @UnreadHoverBg),
+      Pressed: (Background: @UnreadBg)
+    );
+  }
+
+  Button #ReadButtonRead {
+    Anchor: (Full: 0);
+    Visible: false;
+    Style: (
+      Sounds: $Sounds.@ButtonsLight,
+      Default: (Background: @ReadBg),
+      Hovered: (Background: @ReadHoverBg),
+      Pressed: (Background: @ReadBg)
+    );
+  }
+
+  Group {
+    Anchor: (Full: 0);
+    LayoutMode: Left;
+    Padding: (Left: 10, Top: 8, Right: 34, Bottom: 8);
+
+    Group {
+      Anchor: (Width: 18, Height: 18, Top: 2, Right: 8);
+
+      Group #MailIcon {
+        Anchor: (Full: 0);
+        Background: (TexturePath: "IconMail.png");
+        Visible: false;
+      }
+
+      Group #NoticeIcon {
+        Anchor: (Full: 0);
+        Background: (TexturePath: "IconNotice.png");
+        Visible: false;
+      }
+    }
+
+    Group {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 16);
+
+        Label #TitleUnread {
+          FlexWeight: 1;
+          Text: "";
+          Style: (
+            FontSize: 12,
+            RenderBold: true,
+            TextColor: #f8ecd0,
+            VerticalAlignment: Center,
+            ShrinkTextToFit: true
+          );
+        }
+
+        Label #TitleRead {
+          FlexWeight: 1;
+          Text: "";
+          Visible: false;
+          Style: (
+            FontSize: 12,
+            RenderBold: false,
+            TextColor: #9eb0c6,
+            VerticalAlignment: Center,
+            ShrinkTextToFit: true
+          );
+        }
+
+        Label #Timestamp {
+          Anchor: (Width: 56, Left: 6);
+          Text: "";
+          Style: (
+            FontSize: 10,
+            TextColor: #7d90a8,
+            HorizontalAlignment: End,
+            VerticalAlignment: Center
+          );
+        }
+      }
+
+      Label #Sender {
+        Anchor: (Height: 13);
+        Text: "";
+        Visible: false;
+        Style: (
+          FontSize: 10,
+          TextColor: #8ea9c7,
+          VerticalAlignment: Center,
+          ShrinkTextToFit: true
+        );
+      }
+
+      Label #Body {
+        FlexWeight: 1;
+        Text: "";
+        Anchor: (Top: 2);
+        Style: (
+          FontSize: 11,
+          TextColor: #c8d5e4,
+          Wrap: true
+        );
+      }
+    }
+  }
+
+  TextButton #DismissButton {
+    Text: "X";
+    Anchor: (Top: 7, Right: 7, Width: 22, Height: 22);
+    Style: (
+      Sounds: $Sounds.@ButtonsCancel,
+      Default: (Background: #000000(0.0), LabelStyle: @DismissLabelStyle),
+      Hovered: (Background: @PillHoverBg, LabelStyle: @DismissHoverStyle),
+      Pressed: (Background: @PillBg, LabelStyle: @DismissHoverStyle)
+    );
+  }
+}

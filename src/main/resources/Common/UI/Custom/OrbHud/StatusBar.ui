@@ -1,0 +1,143 @@
+@CaptionStyle = LabelStyle(
+  FontSize: 10,
+  TextColor: #95a4ba,
+  VerticalAlignment: Center
+);
+
+@AmountStyle = LabelStyle(
+  FontSize: 14,
+  RenderBold: true,
+  TextColor: #f2f5fa,
+  VerticalAlignment: Center
+);
+
+@BadgeStyle = LabelStyle(
+  FontSize: 10,
+  RenderBold: true,
+  TextColor: #ffffff,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center,
+  ShrinkTextToFit: true
+);
+
+Group {
+  Anchor: (Full: 0);
+
+  Group {
+    LayoutMode: Right;
+    Anchor: (Top: 8, Left: 0, Right: 8, Height: 42);
+
+    Group #OrbStatusBar {
+      LayoutMode: Left;
+      Anchor: (Height: 42);
+      Padding: (Horizontal: 8, Vertical: 6);
+      Background: (TexturePath: "CardBackground.png", Border: 8);
+
+      Group #OrbCash {
+        LayoutMode: Left;
+        Anchor: (Height: 30, Left: 6, Right: 6);
+        Visible: false;
+
+        Group {
+          Anchor: (Width: 20, Height: 20, Top: 5, Right: 6);
+          Background: (TexturePath: "IconCash.png");
+        }
+
+        Group {
+          LayoutMode: Top;
+          Anchor: (MinWidth: 36, Height: 30);
+
+          Label {
+            Text: "Cash";
+            Anchor: (Height: 11);
+            Style: @CaptionStyle;
+          }
+
+          Label #Value {
+            Text: "0";
+            Anchor: (Height: 19);
+            Style: @AmountStyle;
+          }
+        }
+      }
+
+      Group #OrbBank {
+        LayoutMode: Left;
+        Anchor: (Height: 30, Left: 6, Right: 6);
+        Visible: false;
+
+        Group {
+          Anchor: (Width: 20, Height: 20, Top: 5, Right: 6);
+          Background: (TexturePath: "IconBank.png");
+        }
+
+        Group {
+          LayoutMode: Top;
+          Anchor: (MinWidth: 42, Height: 30);
+
+          Label {
+            Text: "Bank";
+            Anchor: (Height: 11);
+            Style: @CaptionStyle;
+          }
+
+          Label #Value {
+            Text: "0";
+            Anchor: (Height: 19);
+            Style: @AmountStyle;
+          }
+        }
+      }
+
+      Group #OrbCustomFields {
+        LayoutMode: Left;
+        Anchor: (Height: 30);
+        Visible: false;
+      }
+
+      Group #OrbMail {
+        Anchor: (Width: 28, Height: 30, Left: 6, Right: 4);
+        Visible: false;
+
+        Group {
+          Anchor: (Left: 0, Top: 5, Width: 22, Height: 22);
+          Background: (TexturePath: "IconMail.png");
+        }
+
+        Group #Badge {
+          LayoutMode: CenterMiddle;
+          Anchor: (Top: 0, Right: 0, Width: 15, Height: 15);
+          Background: (TexturePath: "BadgeCircle.png");
+          Visible: false;
+
+          Label #Value {
+            Text: "0";
+            Style: @BadgeStyle;
+          }
+        }
+      }
+
+      Group #OrbNotices {
+        Anchor: (Width: 28, Height: 30, Left: 6, Right: 4);
+        Visible: false;
+
+        Group {
+          Anchor: (Left: 0, Top: 5, Width: 22, Height: 22);
+          Background: (TexturePath: "IconNotice.png");
+        }
+
+        Group #Badge {
+          LayoutMode: CenterMiddle;
+          Anchor: (Top: 0, Right: 0, Width: 15, Height: 15);
+          Background: (TexturePath: "BadgeCircle.png");
+          Visible: false;
+
+          Label #Value {
+            Text: "0";
+            Style: @BadgeStyle;
+          }
+        }
+      }
+    }
+  }
+}

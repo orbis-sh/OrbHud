@@ -19,6 +19,10 @@ A standalone Hytale mod providing a compact RP HUD:
 
 ![OrbHud expanded mail and notifications drawer](https://r2.fivemanage.com/VJdNoSHjH9jhJaSolZqCa/sYR6qGzm7yvs.png)
 
+**Right-side quest tracker**
+
+![OrbHud quest tracker showing a pinned quest, a crossed-out completed objective, and progress counts](https://r2.fivemanage.com/VJdNoSHjH9jhJaSolZqCa/X7p7eQ7IZOxY.png)
+
 ## Dependencies
 
 No other Orb mods are required at runtime. Optional dependencies:
@@ -96,26 +100,26 @@ void syncPlayerQuests(PlayerRef playerRef) {
             playerRef,
             List.of(
                     QuestEntry.main(
-                                    "main-charter",
-                                    "The Harbor Charter",
+                                    "mail-steamer",
+                                    "The Last Mail Steamer",
                                     List.of(
-                                            QuestObjective.of("meet", "Speak with the Harbor Master", true),
-                                            QuestObjective.progress("timber", "Deliver Oak Timber", 4, 10)))
-                            .withSubtitle("Old Quay")
+                                            QuestObjective.of("meet", "Check in with the chief engineer", true),
+                                            QuestObjective.progress("fuel", "Load spare fuel drums", 4, 10)))
+                            .withSubtitle("Pier 6")
                             .withPinned(true),
-                    QuestEntry.bounty(
-                                    "bounty-smugglers",
-                                    "Dockside Contraband",
-                                    List.of(QuestObjective.progress("crates", "Seize Stolen Crates", 2, 5)))
-                            .withSubtitle("Watch Board"),
-                    QuestEntry.event(
-                                    "event-surge",
-                                    "Storm Surge",
-                                    List.of(QuestObjective.progress("moorings", "Secure Pier Moorings", 1, 3)))
-                            .withSubtitle("6m remaining")));
+                    QuestEntry.combat(
+                                    "drydock-lockdown",
+                                    "Drydock Lockdown",
+                                    List.of(QuestObjective.progress("raiders", "Drive off dock raiders", 2, 6)))
+                            .withSubtitle("Drydock Nine"),
+                    QuestEntry.explore(
+                                    "fog-channel",
+                                    "Chart the Fog Channel",
+                                    List.of(QuestObjective.of("buoy", "Reach the outer signal buoy")))
+                            .withSubtitle("Breakwater Channel")));
 }
 
-void onTimberDelivered(PlayerRef playerRef, int delivered) {
-    OrbQuestTracker.setObjectiveProgress(playerRef, "main-charter", "timber", delivered);
+void onFuelLoaded(PlayerRef playerRef, int drumsLoaded) {
+    OrbQuestTracker.setObjectiveProgress(playerRef, "mail-steamer", "fuel", drumsLoaded);
 }
 ```

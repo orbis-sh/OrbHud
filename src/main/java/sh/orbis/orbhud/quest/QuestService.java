@@ -234,25 +234,26 @@ public final class QuestService {
         return List.of(
                 QuestEntry.main(
                                 "sample-main",
-                                "The Harbor Charter",
+                                "The Last Mail Steamer",
                                 List.of(
                                         QuestObjective.of(
-                                                "meet", "Speak with the Harbor Master", true),
+                                                "meet", "Check in with the chief engineer", true),
                                         QuestObjective.progress(
-                                                "timber", "Deliver Oak Timber", 4, 10)))
-                        .withSubtitle("Old Quay")
+                                                "fuel", "Load spare fuel drums", 4, 10)))
+                        .withSubtitle("Pier 6")
                         .withPinned(true),
                 QuestEntry.combat(
                                 "sample-combat",
-                                "Clear the Sea Caves",
+                                "Drydock Lockdown",
                                 List.of(
                                         QuestObjective.progress(
-                                                "raiders", "Defeat Cave Raiders", 2, 6)))
-                        .withSubtitle("North Coast"),
+                                                "raiders", "Drive off dock raiders", 2, 6)))
+                        .withSubtitle("Drydock Nine"),
                 QuestEntry.explore(
-                        "sample-explore",
-                        "Chart the Outer Reef",
-                        List.of(QuestObjective.of("reef", "Reach Lighthouse Point"))));
+                                "sample-explore",
+                                "Chart the Fog Channel",
+                                List.of(QuestObjective.of("buoy", "Reach the outer signal buoy")))
+                        .withSubtitle("Breakwater Channel"));
     }
 
     static void toggleTracked(PlayerRef playerRef, String questId) {

@@ -10,12 +10,6 @@ Group {
       Background: (TexturePath: "IconObjOpen.png");
       Visible: false;
     }
-
-    Group #IconDone {
-      Anchor: (Full: 0);
-      Background: (TexturePath: "IconObjDone.png");
-      Visible: false;
-    }
   }
 
   Label #TextActive {
@@ -62,7 +56,7 @@ Group {
     Style: (
       FontSize: 10,
       RenderBold: true,
-      TextColor: #63d297,
+      TextColor: #9fb3ca,
       HorizontalAlignment: End,
       VerticalAlignment: Center
     );

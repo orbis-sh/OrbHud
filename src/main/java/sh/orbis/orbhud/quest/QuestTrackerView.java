@@ -169,12 +169,13 @@ public record QuestTrackerView(List<QuestEntry> quests, int maxVisible) {
             UICommandBuilder commands, String selector, QuestObjective objective) {
         boolean done = objective.completed();
         commands.set(selector + " #IconOpen.Visible", !done);
-        commands.set(selector + " #IconDone.Visible", done);
 
         commands.set(selector + " #TextActive.Visible", !done);
         commands.set(selector + " #TextActive.Text", done ? "" : objective.text());
         commands.set(selector + " #TextDone.Visible", done);
-        commands.set(selector + " #TextDone.Text", done ? objective.text() : "");
+        commands.set(
+                selector + " #TextDone.TextSpans",
+                Message.raw(done ? objective.text() : "").strikethrough(true));
 
         String progress = objective.progressText();
         boolean showProgress = !progress.isEmpty();

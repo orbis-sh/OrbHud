@@ -1,0 +1,72 @@
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 17, Left: 3, Bottom: 1);
+
+  Group {
+    Anchor: (Width: 10, Height: 10, Top: 4, Right: 9);
+
+    Group #IconOpen {
+      Anchor: (Full: 0);
+      Background: (TexturePath: "IconObjOpen.png");
+      Visible: false;
+    }
+
+    Group #IconDone {
+      Anchor: (Full: 0);
+      Background: (TexturePath: "IconObjDone.png");
+      Visible: false;
+    }
+  }
+
+  Label #TextActive {
+    FlexWeight: 1;
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 11,
+      TextColor: #eef4fb,
+      OutlineColor: #101823(0.45),
+      VerticalAlignment: Center,
+      ShrinkTextToFit: true
+    );
+  }
+
+  Label #TextDone {
+    FlexWeight: 1;
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 11,
+      TextColor: #a9b9ca,
+      OutlineColor: #101823(0.4),
+      VerticalAlignment: Center,
+      ShrinkTextToFit: true
+    );
+  }
+
+  Label #ProgressActive {
+    Anchor: (Width: 42, Left: 6);
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 10,
+      TextColor: #e1e8ef,
+      OutlineColor: #101823(0.45),
+      HorizontalAlignment: End,
+      VerticalAlignment: Center
+    );
+  }
+
+  Label #ProgressDone {
+    Anchor: (Width: 42, Left: 6);
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 10,
+      TextColor: #afcbbd,
+      OutlineColor: #101823(0.4),
+      HorizontalAlignment: End,
+      VerticalAlignment: Center
+    );
+  }
+}

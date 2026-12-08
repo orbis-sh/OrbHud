@@ -1,0 +1,63 @@
+Group {
+  LayoutMode: Top;
+  Anchor: (Bottom: 2);
+
+  Group #Divider {
+    Anchor: (Height: 8);
+    Visible: false;
+  }
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 18);
+
+    Group {
+      Anchor: (Width: 16, Height: 16, Top: 1, Right: 6);
+
+      AssetImage #Icon {
+        Anchor: (Full: 0);
+        FallbackTexturePath: "UI/Custom/OrbHud/IconQuestSide.png";
+      }
+    }
+
+    Label #Title {
+      FlexWeight: 1;
+      Text: "";
+      Style: (
+        FontSize: 13,
+        RenderBold: true,
+        TextColor: #f2f5fa,
+        OutlineColor: #101823(0.75),
+        VerticalAlignment: Center,
+        ShrinkTextToFit: true
+      );
+    }
+
+    Label #PinnedTag {
+      Anchor: (Width: 26, Left: 4);
+      Text: "PIN";
+      Visible: false;
+      Style: (
+        FontSize: 9,
+        RenderBold: true,
+        TextColor: #c7cfd8,
+        OutlineColor: #101823(0.65),
+        HorizontalAlignment: End,
+        VerticalAlignment: Center
+      );
+    }
+  }
+
+  Label #Subtitle {
+    Anchor: (Height: 13, Left: 22, Bottom: 2);
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 10,
+      TextColor: #b2c3d8,
+      OutlineColor: #101823(0.7),
+      VerticalAlignment: Center,
+      ShrinkTextToFit: true
+    );
+  }
+}

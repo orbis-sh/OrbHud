@@ -11,15 +11,18 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.Universe;
 import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+
+import sh.orbis.orbhud.api.InboxEntry;
+import sh.orbis.orbhud.api.StatusField;
+import sh.orbis.orbhud.api.StatusFieldRegistration;
+import sh.orbis.orbhud.quest.QuestService;
+import sh.orbis.orbhud.status.StatusBarView.ResolvedField;
+
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.UnaryOperator;
-import sh.orbis.orbhud.api.InboxEntry;
-import sh.orbis.orbhud.api.StatusField;
-import sh.orbis.orbhud.api.StatusFieldRegistration;
-import sh.orbis.orbhud.status.StatusBarView.ResolvedField;
 
 /** Manages the top-right status bar HUD and its expandable mail/notification drawer. */
 public final class StatusBarService {
@@ -202,12 +205,14 @@ public final class StatusBarService {
         }
         StatusBarView view = VIEWS.getOrDefault(playerRef.getUuid(), StatusBarView.EMPTY);
         syncCompactHud(playerRef, player, view, FIELD_REGISTRY.snapshot());
+        QuestService.setCompactSuppressed(playerRef, false);
     }
 
     private static boolean openDrawerInternal(
             Ref<EntityStore> ref, Store<EntityStore> store, PlayerRef playerRef, Player player) {
         StatusBarView view = VIEWS.getOrDefault(playerRef.getUuid(), StatusBarView.EMPTY);
         List<StatusField> definitions = FIELD_REGISTRY.snapshot();
+        QuestService.setCompactSuppressed(playerRef, true);
         player.getHudManager().removeCustomHud(playerRef, HUD_ID);
         player.getPageManager()
                 .openCustomPage(ref, store, new StatusDrawerPage(playerRef, view, definitions));
@@ -230,7 +235,8 @@ public final class StatusBarService {
             }
             world.execute(
                     () -> {
-                        if (playerRef.getReference() != null && playerRef.getReference().isValid()) {
+                        if (playerRef.getReference() != null
+                                && playerRef.getReference().isValid()) {
                             resyncPlayer(playerRef);
                         }
                     });
@@ -255,10 +261,7 @@ public final class StatusBarService {
     }
 
     private static void syncCompactHud(
-            PlayerRef playerRef,
-            Player player,
-            StatusBarView view,
-            List<StatusField> definitions) {
+            PlayerRef playerRef, Player player, StatusBarView view, List<StatusField> definitions) {
         var manager = player.getHudManager();
         CustomUIHud existing = manager.getCustomHud(HUD_ID);
         if (view == null || view.isEmpty(definitions)) {

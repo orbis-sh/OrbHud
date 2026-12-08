@@ -1,0 +1,70 @@
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 19, Left: 12, Right: 8, Bottom: 2);
+
+  Group {
+    Anchor: (Width: 11, Height: 11, Top: 4, Right: 7);
+
+    Group #IconOpen {
+      Anchor: (Full: 0);
+      Background: (TexturePath: "IconObjOpen.png");
+      Visible: false;
+    }
+
+    Group #IconDone {
+      Anchor: (Full: 0);
+      Background: (TexturePath: "IconObjDone.png");
+      Visible: false;
+    }
+  }
+
+  Label #TextActive {
+    FlexWeight: 1;
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 11,
+      TextColor: #d6e1ee,
+      VerticalAlignment: Center,
+      ShrinkTextToFit: true
+    );
+  }
+
+  Label #TextDone {
+    FlexWeight: 1;
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 11,
+      TextColor: #7b8ea6,
+      VerticalAlignment: Center,
+      ShrinkTextToFit: true
+    );
+  }
+
+  Label #ProgressActive {
+    Anchor: (Width: 50, Left: 6);
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 10,
+      RenderBold: true,
+      TextColor: #f6d27a,
+      HorizontalAlignment: End,
+      VerticalAlignment: Center
+    );
+  }
+
+  Label #ProgressDone {
+    Anchor: (Width: 50, Left: 6);
+    Text: "";
+    Visible: false;
+    Style: (
+      FontSize: 10,
+      RenderBold: true,
+      TextColor: #63d297,
+      HorizontalAlignment: End,
+      VerticalAlignment: Center
+    );
+  }
+}

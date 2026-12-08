@@ -1,0 +1,64 @@
+Group {
+  Anchor: (Full: 0);
+
+  Group {
+    LayoutMode: Top;
+    Anchor: (Top: 62, Right: 12, Width: 268);
+
+    Group #OrbQuestTracker {
+      LayoutMode: Top;
+      Padding: (Horizontal: 4, Vertical: 2);
+
+      Group {
+        LayoutMode: Left;
+        Anchor: (Height: 15, Bottom: 4);
+
+        Label {
+          FlexWeight: 1;
+          Text: "QUESTS";
+          Style: (
+            FontSize: 10,
+            RenderBold: true,
+            TextColor: #b8c7db,
+            OutlineColor: #101823(0.75),
+            VerticalAlignment: Center
+          );
+        }
+
+        Label #KeyHint {
+          Anchor: (Width: 50);
+          Text: "[J]";
+          Style: (
+            FontSize: 10,
+            TextColor: #8ea3bc,
+            OutlineColor: #101823(0.7),
+            HorizontalAlignment: End,
+            VerticalAlignment: Center
+          );
+        }
+      }
+
+      Group {
+        Anchor: (Height: 1, Bottom: 7);
+        Background: (TexturePath: "QuestRule.png");
+      }
+
+      Group #QuestRows {
+        LayoutMode: Top;
+      }
+
+      Label #MoreLabel {
+        Anchor: (Height: 15, Top: 5);
+        Text: "";
+        Visible: false;
+        Style: (
+          FontSize: 10,
+          TextColor: #a9bbd1,
+          OutlineColor: #101823(0.7),
+          HorizontalAlignment: End,
+          VerticalAlignment: Center
+        );
+      }
+    }
+  }
+}

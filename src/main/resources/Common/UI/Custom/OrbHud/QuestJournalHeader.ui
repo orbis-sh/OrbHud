@@ -1,0 +1,154 @@
+$Sounds = "../Sounds.ui";
+
+@ActionLabelStyle = LabelStyle(
+  FontSize: 10,
+  RenderBold: true,
+  TextColor: #b9cbe0,
+  HorizontalAlignment: Center,
+  VerticalAlignment: Center
+);
+
+@ActionHoverStyle = LabelStyle(
+  ...@ActionLabelStyle,
+  TextColor: #f6d27a
+);
+
+@ActionActiveStyle = LabelStyle(
+  ...@ActionLabelStyle,
+  TextColor: #f6d27a
+);
+
+@PillBg = PatchStyle(TexturePath: "PillButton.png", Border: 6);
+@PillHoverBg = PatchStyle(TexturePath: "PillButtonHover.png", Border: 6);
+@TabActiveBg = PatchStyle(TexturePath: "TabActive.png", Border: 6);
+
+Group {
+  LayoutMode: Top;
+  Anchor: (Top: 4, Bottom: 3, Right: 2);
+  Background: (TexturePath: "InboxRowUnread.png", Border: 8);
+  Padding: (Left: 9, Top: 7, Right: 8, Bottom: 7);
+
+  Group {
+    LayoutMode: Left;
+    Anchor: (Height: 24);
+
+    Group {
+      Anchor: (Width: 3, Height: 18, Top: 3, Right: 7);
+
+      Group #AccentMain {
+        Anchor: (Full: 0);
+        Background: #f6d27a;
+        Visible: false;
+      }
+
+      Group #AccentSide {
+        Anchor: (Full: 0);
+        Background: #79b7f5;
+        Visible: false;
+      }
+
+      Group #AccentBounty {
+        Anchor: (Full: 0);
+        Background: #ef8c5a;
+        Visible: false;
+      }
+
+      Group #AccentEvent {
+        Anchor: (Full: 0);
+        Background: #d8a4ff;
+        Visible: false;
+      }
+    }
+
+    Group {
+      Anchor: (Width: 16, Height: 16, Top: 4, Right: 7);
+
+      AssetImage #Icon {
+        Anchor: (Full: 0);
+        FallbackTexturePath: "UI/Custom/OrbHud/IconQuestSide.png";
+      }
+    }
+
+    Group {
+      FlexWeight: 1;
+      LayoutMode: Top;
+
+      Label #Title {
+        Anchor: (Height: 15);
+        Text: "";
+        Style: (
+          FontSize: 12,
+          RenderBold: true,
+          TextColor: #f8ecd0,
+          VerticalAlignment: Center,
+          ShrinkTextToFit: true
+        );
+      }
+
+      Label #Meta {
+        Anchor: (Height: 12);
+        Text: "";
+        Style: (
+          FontSize: 10,
+          TextColor: #8ea4bf,
+          VerticalAlignment: Center,
+          ShrinkTextToFit: true
+        );
+      }
+    }
+
+    Group {
+      Anchor: (Width: 42, Height: 22, Top: 1, Left: 6);
+
+      TextButton #PinButton {
+        Text: "PIN";
+        Anchor: (Full: 0);
+        Style: (
+          Sounds: $Sounds.@ButtonsLight,
+          Default: (Background: @PillBg, LabelStyle: @ActionLabelStyle),
+          Hovered: (Background: @PillHoverBg, LabelStyle: @ActionHoverStyle),
+          Pressed: (Background: @TabActiveBg, LabelStyle: @ActionActiveStyle)
+        );
+      }
+
+      TextButton #PinButtonActive {
+        Text: "PIN";
+        Anchor: (Full: 0);
+        Visible: false;
+        Style: (
+          Sounds: $Sounds.@ButtonsLight,
+          Default: (Background: @TabActiveBg, LabelStyle: @ActionActiveStyle),
+          Hovered: (Background: @TabActiveBg, LabelStyle: @ActionActiveStyle),
+          Pressed: (Background: @PillBg, LabelStyle: @ActionLabelStyle)
+        );
+      }
+    }
+
+    Group {
+      Anchor: (Width: 62, Height: 22, Top: 1, Left: 4);
+
+      TextButton #TrackButton {
+        Text: "TRACK";
+        Anchor: (Full: 0);
+        Style: (
+          Sounds: $Sounds.@ButtonsLight,
+          Default: (Background: @PillBg, LabelStyle: @ActionLabelStyle),
+          Hovered: (Background: @PillHoverBg, LabelStyle: @ActionHoverStyle),
+          Pressed: (Background: @TabActiveBg, LabelStyle: @ActionActiveStyle)
+        );
+      }
+
+      TextButton #TrackButtonActive {
+        Text: "TRACKED";
+        Anchor: (Full: 0);
+        Visible: false;
+        Style: (
+          Sounds: $Sounds.@ButtonsLight,
+          Default: (Background: @TabActiveBg, LabelStyle: @ActionActiveStyle),
+          Hovered: (Background: @TabActiveBg, LabelStyle: @ActionActiveStyle),
+          Pressed: (Background: @PillBg, LabelStyle: @ActionLabelStyle)
+        );
+      }
+    }
+  }
+}

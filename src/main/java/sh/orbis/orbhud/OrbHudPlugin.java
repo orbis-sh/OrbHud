@@ -19,11 +19,14 @@ import sh.orbis.orbhud.player.AvatarNameBridge;
 import sh.orbis.orbhud.player.OrbAvatarsBridge;
 import sh.orbis.orbhud.player.PlayerCardService;
 import sh.orbis.orbhud.portrait.PlayerPortraitService;
+import sh.orbis.orbhud.quest.QuestHudCommand;
+import sh.orbis.orbhud.quest.QuestService;
 import sh.orbis.orbhud.status.StatusBarService;
 import sh.orbis.orbhud.status.StatusBarView;
 
 public final class OrbHudPlugin extends JavaPlugin {
     public static final String ACTION_TOGGLE_NOTIFICATIONS = "OrbHud_ToggleNotifications";
+    public static final String ACTION_TOGGLE_QUESTS = "OrbHud_ToggleQuests";
     public static OrbHudPlugin instance;
 
     private PlayerPortraitService portraitService;
@@ -47,6 +50,8 @@ public final class OrbHudPlugin extends JavaPlugin {
         this.portraitService = new PlayerPortraitService(cacheDir, packName);
         this.portraitService.preloadCachedPortraits();
         this.playerCardService = new PlayerCardService(portraitService);
+
+        getCommandRegistry().registerCommand(new QuestHudCommand());
 
         getEventRegistry()
                 .registerGlobal(
@@ -77,12 +82,26 @@ public final class OrbHudPlugin extends JavaPlugin {
 
         getEventRegistry()
                 .register(
+                        PlayerInputActionEvent.Started.class,
+                        ACTION_TOGGLE_QUESTS,
+                        event -> {
+                            Ref<EntityStore> ref = event.getPlayerRef();
+                            if (ref == null || !ref.isValid()) {
+                                return;
+                            }
+                            QuestService.toggleJournal(
+                                    ref, ref.getStore(), event.getPlayerRefComponent());
+                        });
+
+        getEventRegistry()
+                .register(
                         PlayerDisconnectEvent.class,
                         event -> {
                             if (event.getPlayerRef() != null) {
                                 var playerId = event.getPlayerRef().getUuid();
                                 playerCardService.clearPlayer(playerId);
                                 StatusBarService.clearPlayer(playerId);
+                                QuestService.clearPlayer(playerId);
                             }
                         });
     }
@@ -120,6 +139,7 @@ public final class OrbHudPlugin extends JavaPlugin {
         forEachOnlinePlayer(
                 playerRef -> {
                     StatusBarService.remove(playerRef);
+                    QuestService.remove(playerRef);
                     if (playerCardService != null) {
                         playerCardService.remove(playerRef);
                     }

@@ -1,6 +1,9 @@
 # OrbHud
 
-A standalone Hytale mod providing a compact RP HUD:
+OrbHud is a standalone Hytale mod that provides API and UI primitives for building your server's own RP HUD. Use the APIs to connect your server's systems, and treat the included layout, colors, and icons as a starting point. Redesign and style the HUD to fit your server's identity.
+
+The included HUD has three parts:
+
 - **Top-left player card:** 3D rendered player head/shoulders portrait (from the player's live `PlayerSkin`), display name, live health bar, and live armor bar.
 - **Top-right status bar:** cash, bank, custom registered fields (e.g. extra currencies like Karma or Black Money), unread mail (with badge), and optional notices, anchored at the top-right and expanding leftward toward the center. Pressing **`N`** (configurable in Controls as *Notifications & Mail* via `OrbHud_ToggleNotifications`) expands the top-right panel in width and downward to reveal the interactive mail & notification list.
 - **Right-side quest tracker & journal:** tracks multiple quests across categories (**Main**, **Side**, **Bounty**, **Event**) with checklist and counted objectives right below the status bar. Pressing **`J`** (configurable in Controls as *Quest Journal* via `OrbHud_ToggleQuests`) opens the interactive quest journal to filter categories, pin quests, and toggle HUD tracking.
